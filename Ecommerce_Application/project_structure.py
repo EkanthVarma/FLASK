@@ -26,7 +26,7 @@ print(root)
 #Create folders
 for folder in folders:
     (root/folder).mkdir(parents=True, exist_ok=True)
-    
+
 #Create files
 for file in files:
     path = root/file

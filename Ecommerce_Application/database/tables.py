@@ -93,34 +93,10 @@ def createTables():
             payments_table_query, 
             cart_table_query
         ]
-        
+            
         for table_query in tables:
             cursor.execute(table_query)
-        
-        '''
-        # CREATE TABLE IF NOT EXISTS never alters a table that already
-        # exists, so add the OTP columns to an older USERS table here.
-        otp_columns = {
-            "OTP_HASH": "CHAR(64) NULL",
-            "OTP_EXPIRES_AT": "DATETIME NULL",
-            "OTP_ATTEMPTS": "INT NOT NULL DEFAULT 0",
-        }
-        cursor.execute(
-            """SELECT COLUMN_NAME FROM information_schema.COLUMNS
-            WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'USERS'"""
-        )
-        existing = {row[0].upper() for row in cursor.fetchall()}
-        for column, definition in otp_columns.items():
-            if column not in existing:
-                cursor.execute(
-                    f"ALTER TABLE USERS ADD COLUMN {column} {definition}"
-                )
-        '''
-        
-        db_config.commit()
-        cursor.close()
-        db_config.close()
         return "Tables created successfully."
-        
+    
     except Exception as e:
         return f"Something went wrong in Database/tables.py: {e}"
